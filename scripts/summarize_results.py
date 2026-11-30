@@ -1,0 +1,132 @@
+import csv
+from pathlib import Path
+
+import numpy as np
+
+
+STEPS = 500000
+SEEDS = [42, 43, 44, 45, 46]
+AGENTS = ["fact", "spatial"]
+
+
+def main():
+
+    summaries = []
+
+    for agent in AGENTS:
+
+        print(f"\n=== {agent.upper()} AGENT ===")
+
+        agent_results = []
+
+        for seed in SEEDS:
+
+            path = Path(
+                f"results/{agent}_seed{seed}"
+                f"_steps{STEPS}_evaluation.csv"
+            )
+
+            if not path.exists():
+                print(f"Missing experiment: {path}")
+                continue
+
+            with open(path, newline="") as file:
+                rows = list(csv.DictReader(file))
+
+            if not rows or int(rows[-1]["step"]) != STEPS:
+                print(f"Incomplete experiment: {path}")
+                continue
+
+            best = max(
+                rows,
+                key=lambda row: float(row["mean_reward"])
+            )
+
+            final = rows[-1]
+
+            summary = {
+                "agent": agent,
+                "seed": seed,
+                "best_reward": float(best["mean_reward"]),
+                "best_step": int(best["step"]),
+                "final_reward": float(final["mean_reward"]),
+                "final_median": float(final["median_reward"]),
+                "final_mean_length": float(final["mean_length"]),
+                "max_reward": max(
+                    float(row["max_reward"]) for row in rows
+                ),
+                "runtime_seconds": float(final["elapsed_seconds"]),
+                "steps_per_second": (
+                    STEPS / float(final["elapsed_seconds"])
+                ),
+                "mean_checkpoint_reward": np.mean([
+                    float(row["mean_reward"]) for row in rows
+                ])
+            }
+
+            summaries.append(summary)
+            agent_results.append(summary)
+
+            print(
+                f"Seed {seed} | "
+                f"Best: {summary['best_reward']:.3f} | "
+                f"Final: {summary['final_reward']:.3f} | "
+                f"Runtime: {summary['runtime_seconds']:.1f}s"
+            )
+
+        if not agent_results:
+            continue
+
+        print("\nAggregate results:")
+        print("Completed runs:", len(agent_results))
+
+        metrics = [
+            "best_reward",
+            "final_reward",
+            "final_median",
+            "final_mean_length",
+            "max_reward",
+            "runtime_seconds",
+            "steps_per_second",
+            "mean_checkpoint_reward"
+        ]
+
+        for metric in metrics:
+
+            values = [
+                result[metric] for result in agent_results
+            ]
+
+            mean = np.mean(values)
+
+            std = (
+                np.std(values, ddof=1)
+                if len(values) > 1
+                else float("nan")
+            )
+
+            print(
+                f"{metric}: {mean:.3f} +/- {std:.3f}"
+            )
+
+    if summaries:
+
+        output_path = Path(
+            f"results/experiment_summary_{STEPS}.csv"
+        )
+
+        with open(output_path, "w", newline="") as file:
+
+            writer = csv.DictWriter(
+                file,
+                fieldnames=list(summaries[0].keys())
+            )
+
+            writer.writeheader()
+            writer.writerows(summaries)
+
+        print(f"\nSummary saved to {output_path}")
+
+
+if __name__ == "__main__":
+    main()
