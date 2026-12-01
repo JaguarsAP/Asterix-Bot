@@ -26,42 +26,26 @@ def fact_observation(state):
         trails = np.flatnonzero(state[y, :, 2])
         gold = np.flatnonzero(state[y, :, 3])
 
-        # Determine entity type
-        if len(enemies) > 0:
+        trail_x = int(trails[0]) if len(trails) > 0 else None
 
-            x = int(enemies[0])
-            is_gold = 0.0
+        # Keep separate [present, position, direction] features for each type.
+        for positions in (enemies, gold):
 
-        elif len(gold) > 0:
+            if len(positions) == 0:
+                features.extend([0.0, 0.0, 0.0])
+                continue
 
-            x = int(gold[0])
-            is_gold = 1.0
+            x = int(positions[0])
+            direction = 0.0
 
-        else:
+            if trail_x is not None:
 
-            # No entity in this row
-            features.extend([0.0, 0.0, 0.0, 0.0])
-            continue
+                if trail_x < x:
+                    direction = 1.0
 
-        # Determine movement direction
-        direction = 0.0
+                elif trail_x > x:
+                    direction = -1.0
 
-        if len(trails) > 0:
-
-            trail_x = int(trails[0])
-
-            if trail_x < x:
-                direction = 1.0
-
-            elif trail_x > x:
-                direction = -1.0
-
-        # Add entity features
-        features.extend([
-            1.0,
-            x / 9.0,
-            direction,
-            is_gold
-        ])
+            features.extend([1.0, x / 9.0, direction])
 
     return np.array(features, dtype=np.float32)

@@ -12,24 +12,39 @@ class ImageDQN(nn.Module):
         self.conv1 = nn.Conv2d(
             in_channels=4,
             out_channels=16,
-            kernel_size=3
+            kernel_size=3,
+            padding=1
         )
 
         self.conv2 = nn.Conv2d(
             in_channels=16,
             out_channels=32,
-            kernel_size=3
+            kernel_size=3,
+            padding=1
         )
 
-        self.fc1 = nn.Linear(32 * 6 * 6, 32)
+        self.conv3 = nn.Conv2d(
+            in_channels=32,
+            out_channels=32,
+            kernel_size=3,
+            padding=1
+        )
 
-        self.fc2 = nn.Linear(32, num_actions)
+        self.pool = nn.MaxPool2d(kernel_size=2, stride=2)
+
+        self.fc1 = nn.Linear(32 * 2 * 2, 64)
+
+        self.fc2 = nn.Linear(64, num_actions)
 
     def forward(self, x):
 
         x = F.relu(self.conv1(x))
+        x = self.pool(x)
 
         x = F.relu(self.conv2(x))
+        x = self.pool(x)
+
+        x = F.relu(self.conv3(x))
 
         x = torch.flatten(x, start_dim=1)
 
