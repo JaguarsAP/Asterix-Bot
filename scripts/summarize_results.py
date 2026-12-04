@@ -6,8 +6,7 @@ import numpy as np
 
 STEPS = 500000
 SEEDS = [42, 43, 44, 45, 46]
-AGENTS = ["fact", "spatial"]
-
+AGENTS = ["fact", "spatial", "flat"]
 
 def main():
 

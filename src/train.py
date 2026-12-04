@@ -13,11 +13,13 @@ from src.environment import AsterixEnvironment
 
 from src.observations import (
     spatial_observation,
-    fact_observation
+    fact_observation,
+    flat_observation
 )
 
 from src.models.image_model import ImageDQN
 from src.models.fact_model import FactDQN
+from src.models.flat_model import FlatDQN
 
 from src.dqn import DQNAgent
 from src.evaluate import evaluate_agent
@@ -29,7 +31,7 @@ def parse_args():
 
     parser.add_argument(
         "--agent",
-        choices=["spatial", "fact"],
+        choices=["spatial", "fact", "flat"],        
         required=True
     )
 
@@ -148,11 +150,15 @@ def main():
         model = ImageDQN(num_actions)
         observation_function = spatial_observation
 
-    else:
+    elif args.agent == "fact":
 
         model = FactDQN(num_actions)
         observation_function = fact_observation
 
+    elif args.agent == "flat":
+
+        model = FlatDQN(num_actions)
+        observation_function = flat_observation
     # Create DQN agent
     agent = DQNAgent(
         model=model,

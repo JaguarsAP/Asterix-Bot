@@ -49,3 +49,8 @@ def fact_observation(state):
             features.extend([1.0, x / 9.0, direction])
 
     return np.array(features, dtype=np.float32)
+
+
+def flat_observation(state):
+
+    return spatial_observation(state).reshape(-1)
