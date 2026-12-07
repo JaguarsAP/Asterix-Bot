@@ -1,3 +1,4 @@
+import argparse
 import csv
 import subprocess
 import types
@@ -7,17 +8,37 @@ import numpy as np
 import torch
 
 from src.evaluate import evaluate_agent
+from src.models.fact_model import FactDQN
 from src.models.flat_model import FlatDQN
-from src.observations import flat_observation
+from src.observations import fact_observation, flat_observation
 
 
 SEEDS = range(42, 47)
 EVAL_SEED = 20000
 EVAL_EPISODES = 100
 STEPS = 500000
+FACT_V3_STEPS = 750000
 DEVICE = "cpu"
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def parse_args():
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--configuration",
+        choices=[
+            "fact_v1",
+            "fact_v2",
+            "fact_v3",
+            "flat",
+            "spatial_v1",
+            "spatial_v2",
+        ],
+        help="Evaluate one configuration instead of requiring all checkpoints.",
+    )
+    return parser.parse_args()
 
 ###THis code was Ai generated
 def load_historical_module(commit, file_path):
@@ -68,14 +89,16 @@ def get_configurations():
                 "agent": "fact",
                 "model": fact_module.FactDQN,
                 "observation": observations.fact_observation,
-                "directory": checkpoint_dir
+                "directory": checkpoint_dir,
+                "steps": STEPS,
             },
             {
                 "name": f"spatial_{version}",
                 "agent": "spatial",
                 "model": image_module.ImageDQN,
                 "observation": observations.spatial_observation,
-                "directory": checkpoint_dir
+                "directory": checkpoint_dir,
+                "steps": STEPS,
             }
         ])
 
@@ -84,7 +107,17 @@ def get_configurations():
         "agent": "flat",
         "model": FlatDQN,
         "observation": flat_observation,
-        "directory": ROOT / "checkpoints"
+        "directory": ROOT / "checkpoints",
+        "steps": STEPS,
+    })
+
+    configurations.append({
+        "name": "fact_v3",
+        "agent": "fact_v3",
+        "model": FactDQN,
+        "observation": fact_observation,
+        "directory": ROOT / "checkpoints",
+        "steps": FACT_V3_STEPS,
     })
 
     return configurations
@@ -94,10 +127,22 @@ def main():
 
     torch.set_num_threads(1)
 
+    args = parse_args()
     configurations = get_configurations()
+    if args.configuration:
+        configurations = [
+            config for config in configurations
+            if config["name"] == args.configuration
+        ]
+
     rows = []
 
-    output_path = ROOT / "results" / "final_evaluation.csv"
+    output_name = (
+        f"final_evaluation_{args.configuration}.csv"
+        if args.configuration
+        else "final_evaluation.csv"
+    )
+    output_path = ROOT / "results" / output_name
 
     # Verify all checkpoints before beginning.
     for config in configurations:
@@ -105,13 +150,16 @@ def main():
 
             path = config["directory"] / (
                 f"{config['agent']}_seed{seed}"
-                f"_steps{STEPS}_final.pt"
+                f"_steps{config['steps']}_final.pt"
             )
 
             if not path.exists():
                 raise FileNotFoundError(path)
 
-    print("All 25 checkpoints found.")
+    print(
+        f"All {len(configurations) * len(SEEDS)} "
+        "checkpoints found."
+    )
 
     for config in configurations:
 
@@ -121,7 +169,7 @@ def main():
 
             checkpoint_path = config["directory"] / (
                 f"{config['agent']}_seed{seed}"
-                f"_steps{STEPS}_final.pt"
+                f"_steps{config['steps']}_final.pt"
             )
 
             checkpoint = torch.load(

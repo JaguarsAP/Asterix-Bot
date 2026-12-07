@@ -31,7 +31,7 @@ def parse_args():
 
     parser.add_argument(
         "--agent",
-        choices=["spatial", "fact", "flat"],        
+        choices=["spatial", "fact", "fact_v3", "flat"],
         required=True
     )
 
@@ -150,7 +150,7 @@ def main():
         model = ImageDQN(num_actions)
         observation_function = spatial_observation
 
-    elif args.agent == "fact":
+    elif args.agent in ("fact", "fact_v3"):
 
         model = FactDQN(num_actions)
         observation_function = fact_observation

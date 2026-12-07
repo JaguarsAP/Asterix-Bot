@@ -1,28 +1,44 @@
+import argparse
 import csv
 from pathlib import Path
 
 import numpy as np
 
 
-STEPS = 500000
-SEEDS = [42, 43, 44, 45, 46]
-AGENTS = ["fact", "spatial", "flat"]
+def parse_args():
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--steps", type=int, default=500000)
+    parser.add_argument(
+        "--seeds",
+        nargs="+",
+        type=int,
+        default=[42, 43, 44, 45, 46],
+    )
+    parser.add_argument(
+        "--agents",
+        nargs="+",
+        default=["fact", "spatial", "flat"],
+    )
+    return parser.parse_args()
+
 
 def main():
 
+    args = parse_args()
     summaries = []
 
-    for agent in AGENTS:
+    for agent in args.agents:
 
         print(f"\n=== {agent.upper()} AGENT ===")
 
         agent_results = []
 
-        for seed in SEEDS:
+        for seed in args.seeds:
 
             path = Path(
                 f"results/{agent}_seed{seed}"
-                f"_steps{STEPS}_evaluation.csv"
+                f"_steps{args.steps}_evaluation.csv"
             )
 
             if not path.exists():
@@ -32,7 +48,7 @@ def main():
             with open(path, newline="") as file:
                 rows = list(csv.DictReader(file))
 
-            if not rows or int(rows[-1]["step"]) != STEPS:
+            if not rows or int(rows[-1]["step"]) != args.steps:
                 print(f"Incomplete experiment: {path}")
                 continue
 
@@ -56,7 +72,7 @@ def main():
                 ),
                 "runtime_seconds": float(final["elapsed_seconds"]),
                 "steps_per_second": (
-                    STEPS / float(final["elapsed_seconds"])
+                    args.steps / float(final["elapsed_seconds"])
                 ),
                 "mean_checkpoint_reward": np.mean([
                     float(row["mean_reward"]) for row in rows
@@ -111,7 +127,7 @@ def main():
     if summaries:
 
         output_path = Path(
-            f"results/experiment_summary_{STEPS}.csv"
+            f"results/experiment_summary_{args.steps}.csv"
         )
 
         with open(output_path, "w", newline="") as file:
