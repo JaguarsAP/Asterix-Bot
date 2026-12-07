@@ -2,24 +2,21 @@ import numpy as np
 
 from src.environment import AsterixEnvironment
 
-
 def main():
     rewards = []
     lengths = []
     rng = np.random.default_rng(42)
-
     for episode in range(1000):
         env = AsterixEnvironment(
             seed=10000 + episode,
             render=False
         )
-
         env.reset()
         terminated = False
 
         while not terminated and env.episode_steps < 10000:
-            action = int(rng.integers(env.get_num_actions()))
-            _, reward, terminated = env.step(action)
+            action =int(rng.integers(env.get_num_actions()))
+            _, reward,terminated = env.step(action)
 
         rewards.append(env.episode_reward)
         lengths.append(env.episode_steps)
@@ -32,5 +29,5 @@ def main():
     print(f"Mean length: {np.mean(lengths):.3f}")
 
 
-if __name__ == "__main__":
+if __name__== "__main__":
     main()

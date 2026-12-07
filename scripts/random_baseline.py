@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 from src.environment import AsterixEnvironment
-
+##This code was AI generated
 
 NUM_EPISODES = 1000
 SEED = 42

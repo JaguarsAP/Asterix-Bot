@@ -5,7 +5,6 @@ from src.environment import AsterixEnvironment
 
 
 def main():
-
     rng = np.random.default_rng(42)
     rows = []
 
@@ -15,13 +14,11 @@ def main():
             seed=seed,
             render=False
         )
-
         env.reset()
         terminated = False
-
         while not terminated and env.episode_steps < 10000:
 
-            action = int(rng.integers(0, 5))
+            action =int(rng.integers(0, 5))
 
             _, reward, terminated = env.step(action)
 

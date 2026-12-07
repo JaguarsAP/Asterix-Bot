@@ -1,6 +1,9 @@
 from minatar import Environment
 
 
+
+
+###This code was AI generated
 class AsterixEnvironment:
 
     def __init__(self, seed=42, render=False):

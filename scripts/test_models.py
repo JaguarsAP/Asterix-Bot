@@ -11,7 +11,7 @@ from src.observations import (
 from src.models.image_model import ImageDQN
 from src.models.fact_model import FactDQN
 
-
+###THis code was AI generated
 def count_parameters(model):
 
     return sum(

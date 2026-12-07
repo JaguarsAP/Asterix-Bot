@@ -5,6 +5,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 
+##This code was AI generated
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "results" / "figures"
 OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -388,16 +390,13 @@ def main():
     )
 
     combined = summary.join(training_summary)
-
     combined.to_csv(
         OUTPUT / "final_results_summary.csv"
     )
-
     training.to_csv(
         OUTPUT / "all_training_runs.csv",
         index=False
     )
-
     plot_learning_curves(random_reward)
     plot_final_performance(summary, random_reward)
     plot_seed_comparison(final, random_reward)

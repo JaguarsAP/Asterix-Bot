@@ -1,6 +1,6 @@
 import numpy as np
 
-
+##This code was AI generated
 def spatial_observation(state):
 
     return state.transpose(2, 0, 1).astype(np.float32)

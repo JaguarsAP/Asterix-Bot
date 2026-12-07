@@ -3,6 +3,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 
+###This code was AI Generated
+
 class ImageDQN(nn.Module):
 
     def __init__(self, num_actions=5):
