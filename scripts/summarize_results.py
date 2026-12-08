@@ -4,6 +4,32 @@ from pathlib import Path
 
 import numpy as np
 
+from src.models.fact_model import FactDQN
+from src.models.flat_model import FlatDQN
+from src.models.image_model import ImageDQN
+
+
+MODEL_ARCHITECTURES = [
+    ("FactDQN (fact_v3)", FactDQN),
+    ("ImageDQN (spatial)", ImageDQN),
+    ("FlatDQN (flat)", FlatDQN),
+]
+
+
+def print_parameter_comparison():
+
+    print("\n=== CURRENT MODEL PARAMETER COMPARISON ===")
+    print(f"{'Model':<22} {'Trainable parameters':>22}")
+
+    for model_name, model_class in MODEL_ARCHITECTURES:
+        model = model_class()
+        parameter_count = sum(
+            parameter.numel()
+            for parameter in model.parameters()
+            if parameter.requires_grad
+        )
+        print(f"{model_name:<22} {parameter_count:>22,}")
+
 
 def parse_args():
 
@@ -27,6 +53,8 @@ def main():
 
     args = parse_args()
     summaries = []
+
+    print_parameter_comparison()
 
     for agent in args.agents:
 

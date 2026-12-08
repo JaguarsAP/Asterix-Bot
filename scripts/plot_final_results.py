@@ -29,6 +29,16 @@ COLORS = {
     "random": "#94A3B8",
 }
 
+# Trainable parameter counts for each version, using five action outputs.
+PARAMETER_COUNTS = {
+    "fact_v1": 41797,
+    "fact_v2": 44677,
+    "fact_v3": 80389,
+    "flat": 59909,
+    "spatial_v1": 42293,
+    "spatial_v2": 23061,
+}
+
 plt.rcParams.update({
     "font.size": 12,
     "axes.spines.top": False,
@@ -298,6 +308,33 @@ def plot_runtime(training, configurations):
     save_figure(fig, "05_training_runtime")
 
 
+def plot_parameter_comparison():
+
+    configurations = list(CONFIGS)
+    values = [PARAMETER_COUNTS[config] for config in configurations]
+
+    fig, ax = plt.subplots(figsize=(10, 6))
+    bars = ax.bar(
+        np.arange(len(configurations)),
+        values,
+        color=[COLORS[config] for config in configurations],
+        width=0.65,
+    )
+    ax.bar_label(
+        bars,
+        labels=[f"{count:,}" for count in values],
+        padding=4,
+    )
+    ax.set_xticks(
+        np.arange(len(configurations)),
+        [CONFIGS[config][0] for config in configurations],
+    )
+    ax.set_ylabel("Trainable parameters")
+    ax.set_title("Model Size Across Architectures")
+    ax.set_ylim(0, max(values) * 1.15)
+    save_figure(fig, "07_model_parameter_comparison")
+
+
 def plot_fact_v3_independent_evaluation():
 
     path = ROOT / "results" / "final_evaluation_fact_v3.csv"
@@ -364,6 +401,7 @@ def main():
     plot_seed_comparison(final, random_reward, configurations)
     plot_architecture_comparison(summary)
     plot_runtime(training, configurations)
+    plot_parameter_comparison()
     plot_fact_v3_independent_evaluation()
 
     print("\n=== FINAL RESULTS ===")

@@ -25,7 +25,7 @@ def spatial_observation(state):
     # Convert MinAtar's height-width-channel state to channel-first CNN input.
     return state.transpose(2, 0, 1).astype(np.float32)
 
-
+# New state representations mostly implemented by AI
 def fact_observation(state):
     # Build a compact feature vector from the player and the eight playable lanes.
     player_y, player_x = np.argwhere(state[:, :, 0])[0]
