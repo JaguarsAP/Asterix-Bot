@@ -54,3 +54,182 @@ Step 115,000/750,000 | Episodes: 1033 | Reward: 6.890 | Loss: 0.02854 | Epsilon:
 Step 120,000/750,000 | Episodes: 1066 | Reward: 6.180 | Loss: 0.02726 | Epsilon: 0.100 | Steps/sec: 389.6
 Step 125,000/750,000 | Episodes: 1089 | Reward: 5.940 | Loss: 0.03120 | Epsilon: 0.100 | Steps/sec: 391.1
 Step 130,000/750,000 | Episodes: 1116 | Reward: 5.130 | Loss: 0.02867 | Epsilon: 0.100 | Steps/sec: 392.5
+Step 135,000/750,000 | Episodes: 1137 | Reward: 5.790 | Loss: 0.02849 | Epsilon: 0.100 | Steps/sec: 393.8
+Step 140,000/750,000 | Episodes: 1173 | Reward: 5.470 | Loss: 0.02673 | Epsilon: 0.100 | Steps/sec: 395.1
+Step 145,000/750,000 | Episodes: 1198 | Reward: 5.460 | Loss: 0.02850 | Epsilon: 0.100 | Steps/sec: 396.3
+Step 150,000/750,000 | Episodes: 1227 | Reward: 5.310 | Loss: 0.03252 | Epsilon: 0.100 | Steps/sec: 397.4
+
+[EVALUATION] Step 150,000 | Mean reward: 12.020 | Max reward: 52.0 | Mean length: 357.6
+New best model saved!
+
+Step 155,000/750,000 | Episodes: 1259 | Reward: 4.760 | Loss: 0.02831 | Epsilon: 0.100 | Steps/sec: 364.4
+Step 160,000/750,000 | Episodes: 1283 | Reward: 5.150 | Loss: 0.03014 | Epsilon: 0.100 | Steps/sec: 366.2
+Step 165,000/750,000 | Episodes: 1301 | Reward: 5.770 | Loss: 0.02823 | Epsilon: 0.100 | Steps/sec: 367.8
+Step 170,000/750,000 | Episodes: 1332 | Reward: 5.880 | Loss: 0.02612 | Epsilon: 0.100 | Steps/sec: 369.5
+Step 175,000/750,000 | Episodes: 1351 | Reward: 6.880 | Loss: 0.02772 | Epsilon: 0.100 | Steps/sec: 371.0
+Step 180,000/750,000 | Episodes: 1380 | Reward: 6.610 | Loss: 0.02907 | Epsilon: 0.100 | Steps/sec: 372.5
+Step 185,000/750,000 | Episodes: 1411 | Reward: 6.230 | Loss: 0.03127 | Epsilon: 0.100 | Steps/sec: 373.9
+Step 190,000/750,000 | Episodes: 1436 | Reward: 6.310 | Loss: 0.02746 | Epsilon: 0.100 | Steps/sec: 375.2
+Step 195,000/750,000 | Episodes: 1457 | Reward: 6.070 | Loss: 0.02964 | Epsilon: 0.100 | Steps/sec: 376.4
+Step 200,000/750,000 | Episodes: 1484 | Reward: 6.190 | Loss: 0.02836 | Epsilon: 0.100 | Steps/sec: 377.6
+
+[EVALUATION] Step 200,000 | Mean reward: 19.050 | Max reward: 72.0 | Mean length: 484.1
+New best model saved!
+
+Step 205,000/750,000 | Episodes: 1507 | Reward: 6.920 | Loss: 0.02657 | Epsilon: 0.100 | Steps/sec: 347.5
+Step 210,000/750,000 | Episodes: 1540 | Reward: 6.140 | Loss: 0.03100 | Epsilon: 0.100 | Steps/sec: 349.2
+Step 215,000/750,000 | Episodes: 1557 | Reward: 6.410 | Loss: 0.02970 | Epsilon: 0.100 | Steps/sec: 350.7
+Step 220,000/750,000 | Episodes: 1580 | Reward: 6.690 | Loss: 0.03012 | Epsilon: 0.100 | Steps/sec: 352.2
+Step 225,000/750,000 | Episodes: 1610 | Reward: 6.060 | Loss: 0.02533 | Epsilon: 0.100 | Steps/sec: 353.6
+Step 230,000/750,000 | Episodes: 1638 | Reward: 6.480 | Loss: 0.03209 | Epsilon: 0.100 | Steps/sec: 355.0
+Step 235,000/750,000 | Episodes: 1661 | Reward: 5.890 | Loss: 0.03170 | Epsilon: 0.100 | Steps/sec: 356.4
+Step 240,000/750,000 | Episodes: 1690 | Reward: 5.280 | Loss: 0.03076 | Epsilon: 0.100 | Steps/sec: 357.7
+Step 245,000/750,000 | Episodes: 1712 | Reward: 5.770 | Loss: 0.03118 | Epsilon: 0.100 | Steps/sec: 358.9
+Step 250,000/750,000 | Episodes: 1746 | Reward: 5.290 | Loss: 0.03107 | Epsilon: 0.100 | Steps/sec: 360.1
+
+[EVALUATION] Step 250,000 | Mean reward: 9.540 | Max reward: 49.0 | Mean length: 248.3
+
+Step 255,000/750,000 | Episodes: 1770 | Reward: 5.030 | Loss: 0.03142 | Epsilon: 0.100 | Steps/sec: 349.1
+Step 260,000/750,000 | Episodes: 1793 | Reward: 5.740 | Loss: 0.03318 | Epsilon: 0.100 | Steps/sec: 350.3
+Step 265,000/750,000 | Episodes: 1821 | Reward: 5.290 | Loss: 0.03116 | Epsilon: 0.100 | Steps/sec: 351.6
+Step 270,000/750,000 | Episodes: 1851 | Reward: 5.960 | Loss: 0.03112 | Epsilon: 0.100 | Steps/sec: 352.8
+Step 275,000/750,000 | Episodes: 1874 | Reward: 6.130 | Loss: 0.03234 | Epsilon: 0.100 | Steps/sec: 353.9
+Step 280,000/750,000 | Episodes: 1897 | Reward: 5.820 | Loss: 0.02864 | Epsilon: 0.100 | Steps/sec: 355.0
+Step 285,000/750,000 | Episodes: 1919 | Reward: 6.390 | Loss: 0.02816 | Epsilon: 0.100 | Steps/sec: 356.0
+Step 290,000/750,000 | Episodes: 1941 | Reward: 6.560 | Loss: 0.03377 | Epsilon: 0.100 | Steps/sec: 357.0
+Step 295,000/750,000 | Episodes: 1958 | Reward: 7.470 | Loss: 0.03381 | Epsilon: 0.100 | Steps/sec: 357.9
+Step 300,000/750,000 | Episodes: 1980 | Reward: 8.050 | Loss: 0.03181 | Epsilon: 0.100 | Steps/sec: 358.9
+
+[EVALUATION] Step 300,000 | Mean reward: 21.890 | Max reward: 87.0 | Mean length: 465.6
+New best model saved!
+
+Step 305,000/750,000 | Episodes: 2011 | Reward: 6.970 | Loss: 0.02871 | Epsilon: 0.100 | Steps/sec: 341.1
+Step 310,000/750,000 | Episodes: 2035 | Reward: 7.190 | Loss: 0.02860 | Epsilon: 0.100 | Steps/sec: 342.2
+Step 315,000/750,000 | Episodes: 2057 | Reward: 6.540 | Loss: 0.02970 | Epsilon: 0.100 | Steps/sec: 343.3
+Step 320,000/750,000 | Episodes: 2074 | Reward: 6.970 | Loss: 0.03138 | Epsilon: 0.100 | Steps/sec: 344.3
+Step 325,000/750,000 | Episodes: 2098 | Reward: 7.220 | Loss: 0.03045 | Epsilon: 0.100 | Steps/sec: 345.3
+Step 330,000/750,000 | Episodes: 2123 | Reward: 7.820 | Loss: 0.02843 | Epsilon: 0.100 | Steps/sec: 346.3
+Step 335,000/750,000 | Episodes: 2145 | Reward: 7.250 | Loss: 0.02930 | Epsilon: 0.100 | Steps/sec: 347.2
+Step 340,000/750,000 | Episodes: 2169 | Reward: 7.050 | Loss: 0.02773 | Epsilon: 0.100 | Steps/sec: 348.1
+Step 345,000/750,000 | Episodes: 2193 | Reward: 6.660 | Loss: 0.03267 | Epsilon: 0.100 | Steps/sec: 349.0
+Step 350,000/750,000 | Episodes: 2215 | Reward: 6.900 | Loss: 0.02619 | Epsilon: 0.100 | Steps/sec: 349.9
+
+[EVALUATION] Step 350,000 | Mean reward: 10.110 | Max reward: 53.0 | Mean length: 255.8
+
+Step 355,000/750,000 | Episodes: 2242 | Reward: 6.470 | Loss: 0.02827 | Epsilon: 0.100 | Steps/sec: 342.2
+Step 360,000/750,000 | Episodes: 2264 | Reward: 6.710 | Loss: 0.03075 | Epsilon: 0.100 | Steps/sec: 343.2
+Step 365,000/750,000 | Episodes: 2286 | Reward: 7.120 | Loss: 0.02983 | Epsilon: 0.100 | Steps/sec: 344.1
+Step 370,000/750,000 | Episodes: 2310 | Reward: 6.930 | Loss: 0.02913 | Epsilon: 0.100 | Steps/sec: 345.0
+Step 375,000/750,000 | Episodes: 2334 | Reward: 7.040 | Loss: 0.02530 | Epsilon: 0.100 | Steps/sec: 345.8
+Step 380,000/750,000 | Episodes: 2367 | Reward: 6.100 | Loss: 0.02442 | Epsilon: 0.100 | Steps/sec: 346.7
+Step 385,000/750,000 | Episodes: 2389 | Reward: 6.120 | Loss: 0.02886 | Epsilon: 0.100 | Steps/sec: 347.5
+Step 390,000/750,000 | Episodes: 2414 | Reward: 6.270 | Loss: 0.02839 | Epsilon: 0.100 | Steps/sec: 348.3
+Step 395,000/750,000 | Episodes: 2442 | Reward: 6.150 | Loss: 0.02733 | Epsilon: 0.100 | Steps/sec: 349.1
+Step 400,000/750,000 | Episodes: 2463 | Reward: 7.130 | Loss: 0.03002 | Epsilon: 0.100 | Steps/sec: 349.9
+
+[EVALUATION] Step 400,000 | Mean reward: 11.460 | Max reward: 53.0 | Mean length: 302.1
+
+Step 405,000/750,000 | Episodes: 2487 | Reward: 7.080 | Loss: 0.03228 | Epsilon: 0.100 | Steps/sec: 341.9
+Step 410,000/750,000 | Episodes: 2519 | Reward: 6.630 | Loss: 0.02871 | Epsilon: 0.100 | Steps/sec: 342.8
+Step 415,000/750,000 | Episodes: 2539 | Reward: 6.990 | Loss: 0.02806 | Epsilon: 0.100 | Steps/sec: 343.6
+Step 420,000/750,000 | Episodes: 2560 | Reward: 6.800 | Loss: 0.03055 | Epsilon: 0.100 | Steps/sec: 344.4
+Step 425,000/750,000 | Episodes: 2581 | Reward: 6.860 | Loss: 0.03188 | Epsilon: 0.100 | Steps/sec: 345.2
+Step 430,000/750,000 | Episodes: 2612 | Reward: 6.340 | Loss: 0.03090 | Epsilon: 0.100 | Steps/sec: 346.0
+Step 435,000/750,000 | Episodes: 2634 | Reward: 6.220 | Loss: 0.02935 | Epsilon: 0.100 | Steps/sec: 346.7
+Step 440,000/750,000 | Episodes: 2659 | Reward: 5.710 | Loss: 0.03015 | Epsilon: 0.100 | Steps/sec: 347.5
+Step 445,000/750,000 | Episodes: 2685 | Reward: 5.890 | Loss: 0.03100 | Epsilon: 0.100 | Steps/sec: 348.2
+Step 450,000/750,000 | Episodes: 2714 | Reward: 6.160 | Loss: 0.03673 | Epsilon: 0.100 | Steps/sec: 349.0
+
+[EVALUATION] Step 450,000 | Mean reward: 14.870 | Max reward: 57.0 | Mean length: 364.2
+
+Step 455,000/750,000 | Episodes: 2735 | Reward: 6.470 | Loss: 0.03053 | Epsilon: 0.100 | Steps/sec: 340.5
+Step 460,000/750,000 | Episodes: 2758 | Reward: 6.850 | Loss: 0.03335 | Epsilon: 0.100 | Steps/sec: 341.3
+Step 465,000/750,000 | Episodes: 2783 | Reward: 7.020 | Loss: 0.03188 | Epsilon: 0.100 | Steps/sec: 342.1
+Step 470,000/750,000 | Episodes: 2804 | Reward: 7.300 | Loss: 0.03370 | Epsilon: 0.100 | Steps/sec: 342.9
+Step 475,000/750,000 | Episodes: 2829 | Reward: 7.160 | Loss: 0.03294 | Epsilon: 0.100 | Steps/sec: 343.7
+Step 480,000/750,000 | Episodes: 2855 | Reward: 6.640 | Loss: 0.03184 | Epsilon: 0.100 | Steps/sec: 344.5
+Step 485,000/750,000 | Episodes: 2883 | Reward: 6.360 | Loss: 0.03301 | Epsilon: 0.100 | Steps/sec: 345.2
+Step 490,000/750,000 | Episodes: 2911 | Reward: 5.710 | Loss: 0.03561 | Epsilon: 0.100 | Steps/sec: 346.0
+Step 495,000/750,000 | Episodes: 2928 | Reward: 6.240 | Loss: 0.03727 | Epsilon: 0.100 | Steps/sec: 346.7
+Step 500,000/750,000 | Episodes: 2953 | Reward: 6.410 | Loss: 0.03398 | Epsilon: 0.100 | Steps/sec: 347.4
+
+[EVALUATION] Step 500,000 | Mean reward: 20.890 | Max reward: 66.0 | Mean length: 496.8
+
+Step 505,000/750,000 | Episodes: 2980 | Reward: 6.300 | Loss: 0.03187 | Epsilon: 0.100 | Steps/sec: 336.8
+Step 510,000/750,000 | Episodes: 3005 | Reward: 6.790 | Loss: 0.03405 | Epsilon: 0.100 | Steps/sec: 337.6
+Step 515,000/750,000 | Episodes: 3028 | Reward: 6.270 | Loss: 0.03215 | Epsilon: 0.100 | Steps/sec: 338.3
+Step 520,000/750,000 | Episodes: 3055 | Reward: 5.900 | Loss: 0.02927 | Epsilon: 0.100 | Steps/sec: 339.1
+Step 525,000/750,000 | Episodes: 3077 | Reward: 6.710 | Loss: 0.03040 | Epsilon: 0.100 | Steps/sec: 339.8
+Step 530,000/750,000 | Episodes: 3103 | Reward: 6.660 | Loss: 0.03275 | Epsilon: 0.100 | Steps/sec: 340.5
+Step 535,000/750,000 | Episodes: 3123 | Reward: 7.400 | Loss: 0.03101 | Epsilon: 0.100 | Steps/sec: 341.2
+Step 540,000/750,000 | Episodes: 3155 | Reward: 6.920 | Loss: 0.03188 | Epsilon: 0.100 | Steps/sec: 342.0
+Step 545,000/750,000 | Episodes: 3180 | Reward: 6.720 | Loss: 0.03426 | Epsilon: 0.100 | Steps/sec: 342.7
+Step 550,000/750,000 | Episodes: 3198 | Reward: 7.310 | Loss: 0.03279 | Epsilon: 0.100 | Steps/sec: 343.3
+
+[EVALUATION] Step 550,000 | Mean reward: 15.580 | Max reward: 91.0 | Mean length: 364.5
+
+Step 555,000/750,000 | Episodes: 3226 | Reward: 6.790 | Loss: 0.03018 | Epsilon: 0.100 | Steps/sec: 336.7
+Step 560,000/750,000 | Episodes: 3253 | Reward: 6.920 | Loss: 0.02775 | Epsilon: 0.100 | Steps/sec: 337.4
+Step 565,000/750,000 | Episodes: 3283 | Reward: 6.240 | Loss: 0.02798 | Epsilon: 0.100 | Steps/sec: 338.1
+Step 570,000/750,000 | Episodes: 3307 | Reward: 5.830 | Loss: 0.02673 | Epsilon: 0.100 | Steps/sec: 338.8
+Step 575,000/750,000 | Episodes: 3333 | Reward: 5.750 | Loss: 0.03019 | Epsilon: 0.100 | Steps/sec: 339.5
+Step 580,000/750,000 | Episodes: 3357 | Reward: 6.190 | Loss: 0.02750 | Epsilon: 0.100 | Steps/sec: 340.1
+Step 585,000/750,000 | Episodes: 3385 | Reward: 6.560 | Loss: 0.02823 | Epsilon: 0.100 | Steps/sec: 340.8
+Step 590,000/750,000 | Episodes: 3404 | Reward: 6.780 | Loss: 0.02931 | Epsilon: 0.100 | Steps/sec: 341.4
+Step 595,000/750,000 | Episodes: 3428 | Reward: 6.970 | Loss: 0.03091 | Epsilon: 0.100 | Steps/sec: 342.1
+Step 600,000/750,000 | Episodes: 3452 | Reward: 7.100 | Loss: 0.02875 | Epsilon: 0.100 | Steps/sec: 342.7
+
+[EVALUATION] Step 600,000 | Mean reward: 12.380 | Max reward: 56.0 | Mean length: 281.6
+
+Step 605,000/750,000 | Episodes: 3481 | Reward: 6.940 | Loss: 0.03294 | Epsilon: 0.100 | Steps/sec: 338.2
+Step 610,000/750,000 | Episodes: 3506 | Reward: 6.250 | Loss: 0.03248 | Epsilon: 0.100 | Steps/sec: 338.8
+Step 615,000/750,000 | Episodes: 3540 | Reward: 5.220 | Loss: 0.03434 | Epsilon: 0.100 | Steps/sec: 339.5
+Step 620,000/750,000 | Episodes: 3564 | Reward: 5.150 | Loss: 0.03678 | Epsilon: 0.100 | Steps/sec: 340.1
+Step 625,000/750,000 | Episodes: 3587 | Reward: 5.980 | Loss: 0.03416 | Epsilon: 0.100 | Steps/sec: 340.7
+Step 630,000/750,000 | Episodes: 3611 | Reward: 6.020 | Loss: 0.03261 | Epsilon: 0.100 | Steps/sec: 341.3
+Step 635,000/750,000 | Episodes: 3636 | Reward: 6.800 | Loss: 0.02770 | Epsilon: 0.100 | Steps/sec: 341.9
+Step 640,000/750,000 | Episodes: 3662 | Reward: 6.620 | Loss: 0.03115 | Epsilon: 0.100 | Steps/sec: 342.4
+Step 645,000/750,000 | Episodes: 3690 | Reward: 6.110 | Loss: 0.02639 | Epsilon: 0.100 | Steps/sec: 343.0
+Step 650,000/750,000 | Episodes: 3715 | Reward: 6.010 | Loss: 0.02924 | Epsilon: 0.100 | Steps/sec: 343.6
+
+[EVALUATION] Step 650,000 | Mean reward: 7.800 | Max reward: 51.0 | Mean length: 229.5
+
+Step 655,000/750,000 | Episodes: 3735 | Reward: 6.650 | Loss: 0.02958 | Epsilon: 0.100 | Steps/sec: 340.2
+Step 660,000/750,000 | Episodes: 3757 | Reward: 7.100 | Loss: 0.02914 | Epsilon: 0.100 | Steps/sec: 340.8
+Step 665,000/750,000 | Episodes: 3788 | Reward: 6.940 | Loss: 0.02897 | Epsilon: 0.100 | Steps/sec: 341.3
+Step 670,000/750,000 | Episodes: 3815 | Reward: 6.900 | Loss: 0.03386 | Epsilon: 0.100 | Steps/sec: 341.9
+Step 675,000/750,000 | Episodes: 3837 | Reward: 6.630 | Loss: 0.03235 | Epsilon: 0.100 | Steps/sec: 342.5
+Step 680,000/750,000 | Episodes: 3857 | Reward: 6.650 | Loss: 0.03413 | Epsilon: 0.100 | Steps/sec: 343.0
+Step 685,000/750,000 | Episodes: 3877 | Reward: 7.230 | Loss: 0.02878 | Epsilon: 0.100 | Steps/sec: 343.5
+Step 690,000/750,000 | Episodes: 3902 | Reward: 7.220 | Loss: 0.03099 | Epsilon: 0.100 | Steps/sec: 344.0
+Step 695,000/750,000 | Episodes: 3931 | Reward: 6.980 | Loss: 0.02905 | Epsilon: 0.100 | Steps/sec: 344.5
+Step 700,000/750,000 | Episodes: 3955 | Reward: 6.810 | Loss: 0.03017 | Epsilon: 0.100 | Steps/sec: 345.0
+
+[EVALUATION] Step 700,000 | Mean reward: 14.550 | Max reward: 61.0 | Mean length: 345.0
+
+Step 705,000/750,000 | Episodes: 3977 | Reward: 6.440 | Loss: 0.02934 | Epsilon: 0.100 | Steps/sec: 340.0
+Step 710,000/750,000 | Episodes: 3998 | Reward: 6.860 | Loss: 0.03184 | Epsilon: 0.100 | Steps/sec: 340.6
+Step 715,000/750,000 | Episodes: 4018 | Reward: 7.590 | Loss: 0.03059 | Epsilon: 0.100 | Steps/sec: 341.1
+Step 720,000/750,000 | Episodes: 4037 | Reward: 8.220 | Loss: 0.03127 | Epsilon: 0.100 | Steps/sec: 341.6
+Step 725,000/750,000 | Episodes: 4059 | Reward: 8.410 | Loss: 0.02979 | Epsilon: 0.100 | Steps/sec: 342.1
+Step 730,000/750,000 | Episodes: 4079 | Reward: 8.500 | Loss: 0.02969 | Epsilon: 0.100 | Steps/sec: 342.6
+Step 735,000/750,000 | Episodes: 4100 | Reward: 8.300 | Loss: 0.03150 | Epsilon: 0.100 | Steps/sec: 343.1
+Step 740,000/750,000 | Episodes: 4118 | Reward: 8.510 | Loss: 0.02961 | Epsilon: 0.100 | Steps/sec: 343.5
+Step 745,000/750,000 | Episodes: 4133 | Reward: 8.600 | Loss: 0.02862 | Epsilon: 0.100 | Steps/sec: 344.0
+Step 750,000/750,000 | Episodes: 4157 | Reward: 8.350 | Loss: 0.02941 | Epsilon: 0.100 | Steps/sec: 344.5
+
+[EVALUATION] Step 750,000 | Mean reward: 20.230 | Max reward: 67.0 | Mean length: 433.5
+
+
+=== TRAINING COMPLETE ===
+Agent: fact_v3
+Total steps: 750000
+Completed episodes: 4157
+Optimization steps: 186251
+Best evaluation reward: 21.89
+Runtime (seconds): 2219.41
+Steps per second: 337.93
+Training log: results/fact_v3_seed43_steps750000_training.csv
+Evaluation log: results/fact_v3_seed43_steps750000_evaluation.csv
+Best model: checkpoints/fact_v3_seed43_steps750000_best.pt
+Final model: checkpoints/fact_v3_seed43_steps750000_final.pt
