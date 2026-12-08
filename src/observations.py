@@ -22,12 +22,12 @@ _ACTION_DELTAS = (
 
 
 def spatial_observation(state):
-
+    # Convert MinAtar's height-width-channel state to channel-first CNN input.
     return state.transpose(2, 0, 1).astype(np.float32)
 
 
 def fact_observation(state):
-
+    # Build a compact feature vector from the player and the eight playable lanes.
     player_y, player_x = np.argwhere(state[:, :, 0])[0]
     entities = []
     lane_features = []
@@ -48,6 +48,7 @@ def fact_observation(state):
             is_gold = True
             gold_count += len(gold)
         else:
+            # Keep one fixed-width feature block for every lane.
             lane_features.extend([0.0] * FACT_LANE_FEATURES)
             continue
 
@@ -59,7 +60,7 @@ def fact_observation(state):
                 0.0
             )
         else:
-            # At either spawn edge the trail cell falls outside the board.
+            # At a spawn edge, infer direction because the trail is off-board.
             direction = 1.0 if x == 0 else -1.0 if x == 9 else 0.0
 
         relative_x = x - player_x
@@ -73,6 +74,8 @@ def fact_observation(state):
         }
         entities.append(entity)
 
+        # Lane feature order: entity type, x, direction, relative x/y,
+        # closing direction, and projected horizontal distance.
         lane_features.extend([
             float(not is_gold),
             float(is_gold),
@@ -87,6 +90,7 @@ def fact_observation(state):
         ])
 
     def nearest_distance(items, x, y):
+        # Normalize Manhattan distance by the largest possible board distance.
         if not items:
             return 1.0
 
@@ -97,6 +101,7 @@ def fact_observation(state):
 
     enemies = [item for item in entities if not item["is_gold"]]
     gold = [item for item in entities if item["is_gold"]]
+    # Global context: player position, entity counts, and nearest distances.
     global_features = [
         player_x / 9.0,
         (player_y - 1) / 7.0,
@@ -107,6 +112,7 @@ def fact_observation(state):
     ]
 
     action_features = []
+    # Match the agent's action order and estimate threats/rewards after one move.
     for delta_x, delta_y in _ACTION_DELTAS:
         action_x = int(np.clip(player_x + delta_x, 0, 9))
         action_y = int(np.clip(player_y + delta_y, 1, 8))
@@ -117,6 +123,7 @@ def fact_observation(state):
         gold_next = 1.0
         immediate_enemy_collision = 0.0
 
+        # Predict entity positions one step ahead for each candidate action.
         if enemies:
             enemy_next = min(
                 abs(
@@ -152,6 +159,7 @@ def fact_observation(state):
             immediate_enemy_collision,
         ])
 
+    # Keep the observation size fixed and compatible with the fact model.
     return np.asarray(
         global_features + lane_features + action_features,
         dtype=np.float32,
@@ -159,5 +167,5 @@ def fact_observation(state):
 
 
 def flat_observation(state):
-
+    # Flatten the channel-first spatial representation for dense models.
     return spatial_observation(state).reshape(-1)
